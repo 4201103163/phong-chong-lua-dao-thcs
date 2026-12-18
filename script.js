@@ -92,8 +92,12 @@ function renderScams(keyword = "") {
     .join("");
 }
 
-renderScams();
-searchScamEl.addEventListener("input", (e) => renderScams(e.target.value));
+if (scamListEl) {
+  renderScams();
+}
+if (searchScamEl) {
+  searchScamEl.addEventListener("input", (e) => renderScams(e.target.value));
+}
 
 // ===== 3. CÔNG CỤ SOI LINK =====
 const urlInput = document.getElementById("url-input");
@@ -102,12 +106,15 @@ const scanResult = document.getElementById("scan-result");
 
 document.querySelectorAll(".chip").forEach((chip) => {
   chip.addEventListener("click", () => {
-    urlInput.value = chip.dataset.sample;
-    analyzeUrl();
+    if (urlInput) {
+      urlInput.value = chip.dataset.sample;
+      analyzeUrl();
+    }
   });
 });
 
 function analyzeUrl() {
+  if (!urlInput || !scanResult) return;
   const raw = urlInput.value.trim().toLowerCase();
   if (!raw) {
     scanResult.className = "scan-result scan-warn";
@@ -172,10 +179,14 @@ function analyzeUrl() {
   scanResult.classList.remove("hidden");
 }
 
-scanBtn.addEventListener("click", analyzeUrl);
-urlInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") analyzeUrl();
-});
+if (scanBtn) {
+  scanBtn.addEventListener("click", analyzeUrl);
+}
+if (urlInput) {
+  urlInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") analyzeUrl();
+  });
+}
 
 // ===== 4. MINI-GAME SOI TIN NHẮN =====
 const simMessages = [
@@ -215,6 +226,7 @@ const simFeedback = document.getElementById("sim-feedback");
 const simNext = document.getElementById("sim-next");
 
 function renderSim() {
+  if (!simSender || !simBody || !simProgress || !simFound || !simFeedback || !simNext) return;
   foundSet.clear();
   const msg = simMessages[simIdx];
   const totalClues = msg.parts.filter((p) => p.clue).length;
@@ -250,10 +262,12 @@ function renderSim() {
   });
 }
 
-simNext.addEventListener("click", () => {
-  simIdx = (simIdx + 1) % simMessages.length;
-  renderSim();
-});
+if (simNext) {
+  simNext.addEventListener("click", () => {
+    simIdx = (simIdx + 1) % simMessages.length;
+    renderSim();
+  });
+}
 renderSim();
 
 // ===== 5. TRẮC NGHIỆM 10 CÂU & CHỨNG NHẬN =====
@@ -374,6 +388,7 @@ const certificateCard = document.getElementById("certificate-card");
 const genCertBtn = document.getElementById("gen-cert-btn");
 
 function loadQuestion() {
+  if (!questionText || !optionsList || !explanationBox || !nextBtn || !quizProgress || !progressFill) return;
   const item = quizQuestions[currentQ];
   quizProgress.textContent = `Câu ${currentQ + 1} / ${quizQuestions.length}`;
   progressFill.style.width = `${((currentQ + 1) / quizQuestions.length) * 100}%`;
@@ -399,11 +414,11 @@ function selectOption(idx, clickedBtn) {
   if (idx === item.answer) {
     clickedBtn.classList.add("correct");
     score++;
-    quizScore.textContent = score;
+    if (quizScore) quizScore.textContent = score;
     explanationBox.innerHTML = `<strong>✅ Chính xác!</strong> ${item.explain}`;
   } else {
     clickedBtn.classList.add("wrong");
-    allBtns[item.answer].classList.add("correct");
+    if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
     explanationBox.innerHTML = `<strong>❌ Chưa đúng rồi!</strong> ${item.explain}`;
   }
 
@@ -413,16 +428,19 @@ function selectOption(idx, clickedBtn) {
   nextBtn.classList.remove("hidden");
 }
 
-nextBtn.addEventListener("click", () => {
-  currentQ++;
-  if (currentQ < quizQuestions.length) {
-    loadQuestion();
-  } else {
-    showResult();
-  }
-});
+if (nextBtn) {
+  nextBtn.addEventListener("click", () => {
+    currentQ++;
+    if (currentQ < quizQuestions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  });
+}
 
 function showResult() {
+  if (!quizBody || !quizResult || !certificateCard || !certCreator) return;
   quizBody.classList.add("hidden");
   quizResult.classList.remove("hidden");
   certificateCard.classList.add("hidden");
@@ -431,41 +449,57 @@ function showResult() {
   const resultTitle = document.getElementById("result-title");
   const resultDesc = document.getElementById("result-desc");
 
-  resultDesc.textContent = `Em đã trả lời đúng ${score} / ${quizQuestions.length} câu hỏi.`;
+  if (resultDesc) {
+    resultDesc.textContent = `Em đã trả lời đúng ${score} / ${quizQuestions.length} câu hỏi.`;
+  }
 
   if (score >= 8) {
-    resultIcon.textContent = "🏆";
-    resultTitle.textContent = "Xuất sắc! Danh hiệu: Chiến binh An toàn số";
+    if (resultIcon) resultIcon.textContent = "🏆";
+    if (resultTitle) resultTitle.textContent = "Xuất sắc! Danh hiệu: Chiến binh An toàn số";
     certCreator.classList.remove("hidden");
   } else if (score >= 5) {
-    resultIcon.textContent = "👏";
-    resultTitle.textContent = "Khá tốt! Danh hiệu: Người dùng Cảnh giác";
+    if (resultIcon) resultIcon.textContent = "👏";
+    if (resultTitle) resultTitle.textContent = "Khá tốt! Danh hiệu: Người dùng Cảnh giác";
     certCreator.classList.add("hidden");
   } else {
-    resultIcon.textContent = "📚";
-    resultTitle.textContent = "Cần ôn tập thêm ở mục Nhận diện nhé!";
+    if (resultIcon) resultIcon.textContent = "📚";
+    if (resultTitle) resultTitle.textContent = "Cần ôn tập thêm ở mục Nhận diện nhé!";
     certCreator.classList.add("hidden");
   }
 }
 
-genCertBtn.addEventListener("click", () => {
-  const name = document.getElementById("student-name").value.trim() || "Học sinh Trường TH & THCS Sông Hinh";
-  const cls = document.getElementById("student-class").value.trim() || "THCS";
-  document.getElementById("cert-student-name").textContent = name;
-  document.getElementById("cert-student-class").textContent = `Lớp: ${cls}`;
-  document.getElementById("cert-score-text").textContent = `${score}/${quizQuestions.length}`;
-  const today = new Date();
-  document.getElementById("cert-date").textContent = `Ngày ${today.getDate()} tháng ${today.getMonth() + 1} năm ${today.getFullYear()}`;
-  certificateCard.classList.remove("hidden");
-});
+if (genCertBtn) {
+  genCertBtn.addEventListener("click", () => {
+    const nameEl = document.getElementById("student-name");
+    const classEl = document.getElementById("student-class");
+    const name = (nameEl && nameEl.value.trim()) || "Học sinh Trường TH & THCS Sông Hinh";
+    const cls = (classEl && classEl.value.trim()) || "THCS";
 
-restartBtn.addEventListener("click", () => {
-  currentQ = 0;
-  score = 0;
-  quizScore.textContent = "0";
-  quizResult.classList.add("hidden");
-  quizBody.classList.remove("hidden");
-  loadQuestion();
-});
+    const certName = document.getElementById("cert-student-name");
+    const certClass = document.getElementById("cert-student-class");
+    const certScore = document.getElementById("cert-score-text");
+    const certDate = document.getElementById("cert-date");
+
+    if (certName) certName.textContent = name;
+    if (certClass) certClass.textContent = `Lớp: ${cls}`;
+    if (certScore) certScore.textContent = `${score}/${quizQuestions.length}`;
+    if (certDate) {
+      const today = new Date();
+      certDate.textContent = `Ngày ${today.getDate()} tháng ${today.getMonth() + 1} năm ${today.getFullYear()}`;
+    }
+    if (certificateCard) certificateCard.classList.remove("hidden");
+  });
+}
+
+if (restartBtn) {
+  restartBtn.addEventListener("click", () => {
+    currentQ = 0;
+    score = 0;
+    if (quizScore) quizScore.textContent = "0";
+    if (quizResult) quizResult.classList.add("hidden");
+    if (quizBody) quizBody.classList.remove("hidden");
+    loadQuestion();
+  });
+}
 
 loadQuestion();
