@@ -1,0 +1,269 @@
+:root {
+  --green-dark: #14532d;
+  --green-main: #15803d;
+  --green-primary: #16a34a;
+  --green-light: #dcfce7;
+  --green-soft: #f0fdf4;
+  --bg-page: #f2f9f4;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --border-color: #bbf7d0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+header {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-primary));
+  color: #ffffff;
+  padding: 28px 0 36px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.2);
+}
+
+.header-content {
+  text-align: center;
+}
+
+.school-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 10px 18px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.school-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.logo-fallback {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 1.6rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.school-badge {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  font-weight: 700;
+}
+
+.school-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.hero-desc {
+  color: var(--green-light);
+  font-size: 1.02rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 10px rgba(21, 128, 61, 0.07);
+}
+
+.card h2 {
+  color: var(--green-dark);
+  margin-bottom: 16px;
+  font-size: 1.38rem;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.tip-box {
+  background: var(--green-soft);
+  border-left: 4px solid var(--green-primary);
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+.tip-box h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: var(--green-dark);
+}
+
+.tip-box p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--green-main);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dcfce7;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #0f172a;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 1rem;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: var(--green-soft);
+  border-color: var(--green-primary);
+}
+
+.option-btn.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.option-btn.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border-left: 4px solid #64748b;
+}
+
+.feedback.correct-bg {
+  background: #f0fdf4;
+  border-left-color: #16a34a;
+}
+
+.feedback.wrong-bg {
+  background: #fef2f2;
+  border-left-color: #dc2626;
+}
+
+.btn {
+  margin-top: 18px;
+  background: var(--green-primary);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--green-main);
+}
+
+.result {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.result h3 {
+  font-size: 1.5rem;
+  color: var(--green-dark);
+  margin-bottom: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px 16px 28px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.55rem;
+  }
+
+  .school-brand {
+    width: 100%;
+    justify-content: center;
+  }
+}
