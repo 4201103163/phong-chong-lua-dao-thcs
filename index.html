@@ -1,80 +1,322 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>An Toàn Số THCS - Trường TH và THCS Sông Hinh</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="container header-content">
+  <header class="site-header">
+    <div class="container header-inner">
       <div class="school-brand">
-        <img
-          src="logo.png"
-          alt="Logo Trường TH và THCS Sông Hinh"
-          class="school-logo"
-          onerror="this.style.display='none'; document.getElementById('fallback-badge').style.display='flex';"
-        >
-        <div id="fallback-badge" class="logo-fallback" style="display: none;">🌿</div>
-        <div class="school-info">
-          <span class="school-badge">DỰ ÁN KHKT TIN HỌC CẤP THCS</span>
+        <div class="logo-wrap">
+          <img
+            src="logo.png"
+            alt="Logo Trường TH và THCS Sông Hinh"
+            class="school-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-fallback" style="display: none;">🛡️</div>
+        </div>
+        <div>
+          <p class="school-badge">Dự án KHKT Tin học cấp THCS</p>
           <p class="school-name">Trường TH và THCS Sông Hinh</p>
         </div>
       </div>
-
       <h1>An Toàn Số Cho Học Sinh</h1>
-      <p class="hero-desc">Website tương tác giúp học sinh nhận biết và phòng tránh lừa đảo trên Internet</p>
+      <p class="hero-desc">
+        Website tương tác giúp học sinh nhận biết và phòng tránh lừa đảo trên Internet
+      </p>
     </div>
   </header>
 
-  <main class="container">
-    <!-- 3 nguyên tắc an toàn -->
-    <section class="card intro">
-      <h2>🌱 3 Nguyên tắc vàng khi lên mạng</h2>
-      <div class="tips-grid">
-        <div class="tip-box">
-          <h3>1. Dừng lại &amp; Kiểm tra</h3>
-          <p>Không vội bấm vào link lạ, tin nhắn trúng thưởng hay cảnh báo khóa tài khoản.</p>
+  <nav class="tab-nav" aria-label="Điều hướng chính">
+    <div class="container nav-inner">
+      <button class="nav-btn active" data-tab="home">🏠 Trang chủ</button>
+      <button class="nav-btn" data-tab="detect">🔍 Nhận diện</button>
+      <button class="nav-btn" data-tab="scanner">🛡️ Soi link</button>
+      <button class="nav-btn" data-tab="quiz">🎮 Trắc nghiệm</button>
+      <button class="nav-btn" data-tab="help">🚨 Xử lý &amp; Giới thiệu</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: TRANG CHỦ -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="card hero-card">
+        <div class="hero-text">
+          <span class="pill-green">Phiên bản tương tác 2026</span>
+          <h2>Học cách tự bảo vệ mình trên không gian mạng</h2>
+          <p>
+            Kẻ lừa đảo thường lợi dụng sự tò mò, vội vàng hoặc tâm lý sợ hãi của học sinh
+            để chiếm đoạt tài khoản, mã OTP và thông tin cá nhân. Hãy khám phá 6 chiêu trò
+            phổ biến, dùng công cụ <strong>Soi link</strong> và hoàn thành <strong>10 câu thử thách</strong>
+            để nhận <strong>Chứng nhận An toàn số</strong>!
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" data-go-tab="quiz">Bắt đầu thử thách (10 câu)</button>
+            <button class="btn-outline" data-go-tab="scanner">Thử công cụ Soi link</button>
+          </div>
         </div>
-        <div class="tip-box">
-          <h3>2. Giữ kín thông tin</h3>
-          <p>Tuyệt đối không gửi mật khẩu, mã OTP, số tài khoản hay ảnh CCCD cho người lạ.</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong>6</strong>
+            <span>Chiêu trò phổ biến</span>
+          </div>
+          <div class="stat-box">
+            <strong>10</strong>
+            <span>Tình huống thực tế</span>
+          </div>
+          <div class="stat-box">
+            <strong>111</strong>
+            <span>Tổng đài bảo vệ trẻ em</span>
+          </div>
+          <div class="stat-box">
+            <strong>100%</strong>
+            <span>Miễn phí, chạy trên web</span>
+          </div>
         </div>
-        <div class="tip-box">
-          <h3>3. Hỏi người tin cậy</h3>
-          <p>Gặp tình huống đáng ngờ, hãy hỏi ngay bố mẹ, thầy cô trước khi làm theo.</p>
+      </div>
+
+      <div class="card">
+        <h2>✨ 3 Nguyên tắc vàng khi lên mạng</h2>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <span class="rule-num">1</span>
+            <h3>Dừng lại &amp; Kiểm tra</h3>
+            <p>
+              Không vội bấm vào link lạ, tin nhắn trúng thưởng hay cảnh báo khóa tài khoản.
+              Hãy kiểm tra kỹ tên miền trước khi thao tác.
+            </p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">2</span>
+            <h3>Giữ kín thông tin</h3>
+            <p>
+              Tuyệt đối không gửi mật khẩu, mã OTP, số tài khoản, ảnh CCCD hay thông tin
+              riêng tư của gia đình cho người lạ trên mạng.
+            </p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">3</span>
+            <h3>Hỏi người tin cậy</h3>
+            <p>
+              Khi gặp tình huống đáng ngờ, hãy dừng lại và hỏi ngay bố mẹ, thầy cô hoặc
+              gọi điện xác minh trực tiếp qua số điện thoại quen thuộc.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Trò chơi tình huống tương tác -->
-    <section class="card quiz-section">
-      <h2>🎮 Thử thách nhận diện lừa đảo</h2>
-      <div class="progress-bar">
-        <span id="question-counter">Câu 1 / 5</span>
-        <span id="score-display">Điểm: 0</span>
+    <!-- TAB 2: NHẬN DIỆN LỪA ĐẢO -->
+    <section id="tab-detect" class="tab-panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>🔍 6 Chiêu trò lừa đảo thường gặp với học sinh THCS</h2>
+            <p class="muted">Gõ từ khóa để tìm nhanh (ví dụ: OTP, game, Zalo, việc nhẹ, trúng thưởng...)</p>
+          </div>
+          <input
+            type="text"
+            id="search-scam"
+            class="search-input"
+            placeholder="🔎 Tìm chiêu trò hoặc từ khóa..."
+            autocomplete="off"
+          />
+        </div>
+        <div id="scam-list" class="scam-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SOI LINK & TIN NHẮN GIẢ LẬP -->
+    <section id="tab-scanner" class="tab-panel">
+      <div class="card">
+        <h2>🛡️ Công cụ kiểm tra đường link nhanh</h2>
+        <p class="muted">
+          Dán một đường link vào ô bên dưới để hệ thống phân tích các dấu hiệu khả nghi thường gặp.
+        </p>
+
+        <div class="scanner-bar">
+          <input
+            type="text"
+            id="url-input"
+            class="url-input"
+            placeholder="Ví dụ: http://nhan-qua-f4cebook-2026.xyz/dang-nhap"
+          />
+          <button id="scan-btn" class="btn-primary">Kiểm tra ngay</button>
+        </div>
+
+        <div class="sample-chips">
+          <span>Thử nhanh:</span>
+          <button class="chip" data-sample="http://nhan-qua-f4cebook-2026.xyz/dang-nhap">Link trúng thưởng giả</button>
+          <button class="chip" data-sample="https://bit.ly/3xNhanKimCuong">Link rút gọn game</button>
+          <button class="chip" data-sample="https://moet.gov.vn">Trang web an toàn (.gov.vn)</button>
+        </div>
+
+        <div id="scan-result" class="scan-result hidden"></div>
+
+        <p class="disclaimer">
+          * Lưu ý khoa học: Công cụ phân tích dựa trên các quy tắc nhận diện dấu hiệu lừa đảo phổ biến
+          nhằm mục đích rèn kỹ năng cảnh giác cho học sinh, không thay thế phần mềm diệt virus chuyên dụng.
+        </p>
       </div>
 
-      <div id="quiz-box">
-        <div id="scenario-tag" class="tag">Tình huống</div>
-        <p id="question-text" class="question"></p>
-        <div id="options-container" class="options"></div>
-        <div id="feedback-box" class="feedback hidden"></div>
-        <button id="next-btn" class="btn hidden">Câu tiếp theo →</button>
+      <div class="card">
+        <h2>🕵️ Mini-game: Tập soi tin nhắn giả lập</h2>
+        <p class="muted">
+          Hãy bấm vào <strong>tất cả các cụm từ đáng ngờ</strong> trong tin nhắn dưới đây để tìm ra dấu hiệu lừa đảo!
+        </p>
+        <div class="sim-header">
+          <span id="sim-progress">Mẫu 1 / 2</span>
+          <span id="sim-found" class="pill-green">Đã tìm thấy: 0 / 3 dấu hiệu</span>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-sender" id="sim-sender"></div>
+          <div class="phone-body" id="sim-body"></div>
+        </div>
+        <div id="sim-feedback" class="sim-feedback hidden"></div>
+        <div class="sim-actions">
+          <button id="sim-next" class="btn-outline hidden">Chuyển sang tin nhắn tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRẮC NGHIỆM & CHỨNG NHẬN -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="quiz-top">
+          <h2>🎮 Thử thách nhận diện lừa đảo (10 câu)</h2>
+          <div class="quiz-meta">
+            <span id="quiz-progress">Câu 1 / 10</span>
+            <span class="score-badge">Điểm: <strong id="quiz-score">0</strong></span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
+        </div>
+
+        <div id="quiz-body">
+          <p id="question-text" class="question-text"></p>
+          <div id="options-list" class="options-list"></div>
+          <div id="explanation-box" class="explanation-box hidden"></div>
+          <div class="quiz-controls">
+            <button id="next-btn" class="btn-primary hidden">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-result hidden">
+          <div class="result-icon" id="result-icon">🎉</div>
+          <h3 id="result-title">Hoàn thành thử thách!</h3>
+          <p id="result-desc"></p>
+
+          <!-- Tạo chứng nhận khi đạt >= 8 điểm -->
+          <div id="cert-creator" class="cert-creator hidden">
+            <h4>🏆 Chúc mừng! Em đã đạt danh hiệu Chiến binh An toàn số</h4>
+            <p class="muted">Nhập Họ tên và Lớp để tạo Thẻ Chứng nhận của riêng em:</p>
+            <div class="cert-form">
+              <input type="text" id="student-name" placeholder="Họ và tên (VD: Nguyễn Minh Anh)" />
+              <input type="text" id="student-class" placeholder="Lớp (VD: 8A)" />
+              <button id="gen-cert-btn" class="btn-primary">Tạo chứng nhận</button>
+            </div>
+          </div>
+
+          <div id="certificate-card" class="certificate-card hidden">
+            <div class="cert-inner">
+              <img src="logo.png" alt="Logo" class="cert-logo" onerror="this.style.display='none'" />
+              <p class="cert-school">TRƯỜNG TH VÀ THCS SÔNG HINH</p>
+              <p class="cert-label">CHỨNG NHẬN</p>
+              <h3>CHIẾN BINH AN TOÀN SỐ</h3>
+              <p class="cert-sub">Trao tặng cho em:</p>
+              <p class="cert-name" id="cert-student-name">Nguyễn Minh Anh</p>
+              <p class="cert-class" id="cert-student-class">Lớp: 8A</p>
+              <p class="cert-note">
+                Đã hoàn thành xuất sắc thử thách nhận diện và phòng tránh lừa đảo trên Internet
+                (<span id="cert-score-text">10/10</span> điểm).
+              </p>
+              <p class="cert-date" id="cert-date"></p>
+            </div>
+            <p class="muted cert-tip">💡 Mẹo: Em có thể chụp màn hình thẻ này để lưu lại hoặc chia sẻ với lớp!</p>
+          </div>
+
+          <button id="restart-btn" class="btn-outline" style="margin-top: 16px;">Làm lại thử thách</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: XỬ LÝ KHẨN CẤP & GIỚI THIỆU -->
+    <section id="tab-help" class="tab-panel">
+      <div class="card">
+        <h2>🚨 4 Bước xử lý khẩn cấp khi nghi bị lừa đảo</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-tag">Bước 1</span>
+            <h3>Ngắt tương tác &amp; Đổi mật khẩu</h3>
+            <p>Dừng ngay việc trò chuyện, không chuyển thêm tiền. Lập tức đổi mật khẩu tài khoản bị lộ và bật xác thực 2 lớp (2FA).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">Bước 2</span>
+            <h3>Báo ngay cho người lớn tin cậy</h3>
+            <p>Kể thật toàn bộ sự việc với bố mẹ, anh chị hoặc giáo viên chủ nhiệm. Đừng giấu vì sợ bị mắng — càng báo sớm càng dễ xử lý.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">Bước 3</span>
+            <h3>Chụp màn hình lưu bằng chứng</h3>
+            <p>Lưu lại tin nhắn, đường link lạ, số điện thoại, số tài khoản ngân hàng của kẻ lừa đảo để phục vụ báo cáo và cảnh báo bạn bè.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">Bước 4</span>
+            <h3>Báo cáo &amp; Khóa dịch vụ</h3>
+            <p>Báo cáo tài khoản giả mạo trên nền tảng (Facebook, Zalo, TikTok) hoặc nhờ bố mẹ liên hệ ngân hàng khóa thẻ nếu đã lộ thông tin.</p>
+          </div>
+        </div>
+
+        <div class="hotline-box">
+          <h3>📞 Đầu mối hỗ trợ khẩn cấp</h3>
+          <div class="hotline-grid">
+            <div class="hotline-item">
+              <strong>111</strong>
+              <span>Tổng đài Quốc gia bảo vệ trẻ em (miễn phí 24/7)</span>
+            </div>
+            <div class="hotline-item">
+              <strong>113</strong>
+              <span>Cảnh sát phản ứng nhanh</span>
+            </div>
+            <div class="hotline-item">
+              <strong>GVCN &amp; Gia đình</strong>
+              <span>Người gần gũi và hỗ trợ em nhanh nhất</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div id="result-box" class="result hidden">
-        <h3>🎉 Hoàn thành thử thách!</h3>
-        <p id="final-score"></p>
-        <p id="final-comment"></p>
-        <button id="restart-btn" class="btn">Làm lại thử thách</button>
+      <div class="card">
+        <h2>ℹ️ Giới thiệu dự án</h2>
+        <div class="about-grid">
+          <div>
+            <p><strong>Tên đề tài:</strong> Website tương tác giúp học sinh nhận biết và phòng tránh lừa đảo trên Internet.</p>
+            <p><strong>Đơn vị:</strong> Trường Tiểu học và Trung học cơ sở Sông Hinh.</p>
+            <p><strong>Đối tượng hướng đến:</strong> Học sinh cấp THCS, phụ huynh và giáo viên.</p>
+            <p><strong>Công nghệ sử dụng:</strong> HTML5, CSS3, JavaScript thuần, lưu trữ và triển khai trực tuyến trên GitHub &amp; Vercel.</p>
+          </div>
+          <div class="about-goal">
+            <h4>Mục tiêu giáo dục</h4>
+            <p>
+              Xây dựng công cụ học tập trực quan, miễn phí, dễ truy cập bằng điện thoại
+              hoặc máy tính nhằm nâng cao kỹ năng an toàn số cho học sinh trước các rủi ro
+              trên không gian mạng.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p><strong>Trường TH và THCS Sông Hinh</strong> • Dự án KHKT Tin học: Phòng tránh lừa đảo trên Internet</p>
+  <footer class="site-footer">
+    <div class="container">
+      <strong>Trường TH và THCS Sông Hinh</strong> &bull; Dự án KHKT Tin học: Phòng tránh lừa đảo trên Internet
+    </div>
   </footer>
 
   <script src="script.js"></script>
