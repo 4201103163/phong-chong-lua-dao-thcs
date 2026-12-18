@@ -33,15 +33,21 @@
 
   <nav class="tab-nav" aria-label="Điều hướng chính">
     <div class="container nav-inner">
-      <button class="nav-btn active" data-tab="home">🏠 Trang chủ</button>
-      <button class="nav-btn" data-tab="detect">🔍 Nhận diện</button>
-      <button class="nav-btn" data-tab="scanner">🛡️ Soi link</button>
-      <button class="nav-btn" data-tab="quiz">🎮 Trắc nghiệm</button>
-      <button class="nav-btn" data-tab="help">🚨 Xử lý &amp; Giới thiệu</button>
+      <button type="button" class="nav-btn active" data-tab="home">🏠 Trang chủ</button>
+      <button type="button" class="nav-btn" data-tab="detect">🔍 Nhận diện</button>
+      <button type="button" class="nav-btn" data-tab="scanner">🛡️ Soi link</button>
+      <button type="button" class="nav-btn" data-tab="quiz">🎮 Trắc nghiệm</button>
+      <button type="button" class="nav-btn" data-tab="help">🚨 Xử lý &amp; Giới thiệu</button>
     </div>
   </nav>
 
   <main class="container main-content">
+    <div class="a11y-toolbar" aria-label="Tùy chọn hỗ trợ tiếp cận">
+      <button type="button" id="toggle-contrast-btn" class="chip">🌓 Tương phản cao</button>
+      <button type="button" id="toggle-text-btn" class="chip">🔎 Chữ lớn</button>
+      <button type="button" id="read-tab-btn" class="chip">🔊 Đọc mục hiện tại</button>
+    </div>
+
     <!-- TAB 1: TRANG CHỦ -->
     <section id="tab-home" class="tab-panel active">
       <div class="card hero-card">
@@ -55,8 +61,8 @@
             để nhận <strong>Chứng nhận An toàn số</strong>!
           </p>
           <div class="hero-actions">
-            <button class="btn-primary" data-go-tab="quiz">Bắt đầu thử thách (10 câu)</button>
-            <button class="btn-outline" data-go-tab="scanner">Thử công cụ Soi link</button>
+            <button type="button" class="btn-primary" data-go-tab="quiz">Bắt đầu thử thách (10 câu)</button>
+            <button type="button" class="btn-outline" data-go-tab="scanner">Thử công cụ Soi link</button>
           </div>
         </div>
         <div class="stats-grid">
@@ -135,7 +141,7 @@
       <div class="card">
         <h2>🛡️ Công cụ kiểm tra đường link nhanh</h2>
         <p class="muted">
-          Dán một đường link vào ô bên dưới để hệ thống phân tích các dấu hiệu khả nghi thường gặp.
+          Dán một đường link vào ô bên dưới để hệ thống phân tích rủi ro (0–100) theo tên miền, Punycode và độ tương đồng thương hiệu.
         </p>
 
         <div class="scanner-bar">
@@ -145,20 +151,20 @@
             class="url-input"
             placeholder="Ví dụ: http://nhan-qua-f4cebook-2026.xyz/dang-nhap"
           />
-          <button id="scan-btn" class="btn-primary">Kiểm tra ngay</button>
+          <button type="button" id="scan-btn" class="btn-primary">Kiểm tra ngay</button>
         </div>
 
         <div class="sample-chips">
           <span>Thử nhanh:</span>
-          <button class="chip" data-sample="http://nhan-qua-f4cebook-2026.xyz/dang-nhap">Link trúng thưởng giả</button>
-          <button class="chip" data-sample="https://bit.ly/3xNhanKimCuong">Link rút gọn game</button>
-          <button class="chip" data-sample="https://moet.gov.vn">Trang web an toàn (.gov.vn)</button>
+          <button type="button" class="chip" data-sample="http://nhan-qua-f4cebook-2026.xyz/dang-nhap">Link trúng thưởng giả</button>
+          <button type="button" class="chip" data-sample="https://bit.ly/3xNhanKimCuong">Link rút gọn game</button>
+          <button type="button" class="chip" data-sample="https://moet.gov.vn">Trang web an toàn (.gov.vn)</button>
         </div>
 
-        <div id="scan-result" class="scan-result hidden"></div>
+        <div id="scan-result" class="scan-result hidden" aria-live="polite"></div>
 
         <p class="disclaimer">
-          * Lưu ý khoa học: Công cụ phân tích dựa trên các quy tắc nhận diện dấu hiệu lừa đảo phổ biến
+          Lưu ý khoa học: Công cụ phân tích dựa trên các quy tắc nhận diện dấu hiệu lừa đảo phổ biến
           nhằm mục đích rèn kỹ năng cảnh giác cho học sinh, không thay thế phần mềm diệt virus chuyên dụng.
         </p>
       </div>
@@ -176,9 +182,9 @@
           <div class="phone-sender" id="sim-sender"></div>
           <div class="phone-body" id="sim-body"></div>
         </div>
-        <div id="sim-feedback" class="sim-feedback hidden"></div>
+        <div id="sim-feedback" class="sim-feedback hidden" aria-live="polite"></div>
         <div class="sim-actions">
-          <button id="sim-next" class="btn-outline hidden">Chuyển sang tin nhắn tiếp theo →</button>
+          <button type="button" id="sim-next" class="btn-outline hidden">Chuyển sang tin nhắn tiếp theo →</button>
         </div>
       </div>
     </section>
@@ -200,9 +206,9 @@
         <div id="quiz-body">
           <p id="question-text" class="question-text"></p>
           <div id="options-list" class="options-list"></div>
-          <div id="explanation-box" class="explanation-box hidden"></div>
+          <div id="explanation-box" class="explanation-box hidden" aria-live="polite"></div>
           <div class="quiz-controls">
-            <button id="next-btn" class="btn-primary hidden">Câu tiếp theo →</button>
+            <button type="button" id="next-btn" class="btn-primary hidden">Câu tiếp theo →</button>
           </div>
         </div>
 
@@ -211,14 +217,13 @@
           <h3 id="result-title">Hoàn thành thử thách!</h3>
           <p id="result-desc"></p>
 
-          <!-- Tạo chứng nhận khi đạt >= 8 điểm -->
           <div id="cert-creator" class="cert-creator hidden">
             <h4>🏆 Chúc mừng! Em đã đạt danh hiệu Chiến binh An toàn số</h4>
             <p class="muted">Nhập Họ tên và Lớp để tạo Thẻ Chứng nhận của riêng em:</p>
             <div class="cert-form">
               <input type="text" id="student-name" placeholder="Họ và tên (VD: Nguyễn Minh Anh)" />
               <input type="text" id="student-class" placeholder="Lớp (VD: 8A)" />
-              <button id="gen-cert-btn" class="btn-primary">Tạo chứng nhận</button>
+              <button type="button" id="gen-cert-btn" class="btn-primary">Tạo chứng nhận</button>
             </div>
           </div>
 
@@ -237,10 +242,13 @@
               </p>
               <p class="cert-date" id="cert-date"></p>
             </div>
-            <p class="muted cert-tip">💡 Mẹo: Em có thể chụp màn hình thẻ này để lưu lại hoặc chia sẻ với lớp!</p>
+            <div class="hero-actions" style="justify-content: center; margin-top: 12px;">
+              <button type="button" id="print-cert-btn" class="btn-primary">🖨️ In / Lưu PDF chứng nhận</button>
+            </div>
+            <p class="muted cert-tip">💡 Mẹo: Em có thể in/lưu PDF hoặc chụp màn hình thẻ này để chia sẻ với lớp!</p>
           </div>
 
-          <button id="restart-btn" class="btn-outline" style="margin-top: 16px;">Làm lại thử thách</button>
+          <button type="button" id="restart-btn" class="btn-outline" style="margin-top: 16px;">Làm lại thử thách</button>
         </div>
       </div>
     </section>
@@ -301,12 +309,14 @@
             <p><strong>Công nghệ sử dụng:</strong> HTML5, CSS3, JavaScript thuần, lưu trữ và triển khai trực tuyến trên GitHub &amp; Vercel.</p>
           </div>
           <div class="about-goal">
-            <h4>Mục tiêu giáo dục</h4>
+            <h4>Mục tiêu giáo dục &amp; Thực nghiệm</h4>
             <p>
-              Xây dựng công cụ học tập trực quan, miễn phí, dễ truy cập bằng điện thoại
-              hoặc máy tính nhằm nâng cao kỹ năng an toàn số cho học sinh trước các rủi ro
-              trên không gian mạng.
+              Xây dựng công cụ học tập trực quan, miễn phí, dễ truy cập trên điện thoại hoặc máy tính,
+              đồng thời hỗ trợ thống kê ẩn danh phục vụ đánh giá hiệu quả phòng tránh lừa đảo.
             </p>
+            <button type="button" id="export-csv-btn" class="btn-outline" style="margin-top: 10px;">
+              📊 Xuất CSV dữ liệu thực nghiệm
+            </button>
           </div>
         </div>
       </div>
